@@ -1,0 +1,84 @@
+{
+  "name": "@ace-ams/payload-media-queue",
+  "version": "0.1.0",
+  "description": "Generate Payload image sizes in a background queue worker instead of during the upload request",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ace-ams/payload-plugin-media-queue"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "import": "./dist/exports/client.js",
+      "types": "./dist/exports/client.d.ts",
+      "default": "./dist/exports/client.js"
+    },
+    "./worker": {
+      "import": "./dist/exports/worker.js",
+      "types": "./dist/exports/worker.d.ts",
+      "default": "./dist/exports/worker.js"
+    },
+    "./s3": {
+      "import": "./dist/exports/s3.js",
+      "types": "./dist/exports/s3.d.ts",
+      "default": "./dist/exports/s3.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run copyfiles && npm run build:types && npm run build:swc",
+    "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
+    "build:types": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "clean": "rimraf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo",
+    "copyfiles": "copyfiles -u 1 \"src/**/*.{css,scss}\" dist/",
+    "prepublishOnly": "npm run test && npm run build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.883.0",
+    "@payloadcms/ui": "^3.94.2",
+    "@swc/cli": "^0.6.0",
+    "@swc/core": "^1.10.0",
+    "@types/node": "^22.19.9",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "copyfiles": "^2.4.1",
+    "next": "^16.4.2",
+    "payload": "^3.94.2",
+    "prettier": "^3.4.2",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.3",
+    "vitest": "^4.0.18"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@payloadcms/ui": "^3.90.0",
+    "next": "^15.0.0 || ^16.0.0",
+    "payload": "^3.90.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-s3": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

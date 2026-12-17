@@ -1,0 +1,33 @@
+.media-processing-status {
+  min-width: min(24rem, 38vw);
+}
+
+.media-processing-status__progress {
+  background: var(--theme-elevation-150);
+  border-radius: 999px;
+  height: 0.25rem;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.media-processing-status__progress span {
+  background: var(--theme-warning-500);
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+  transition: width 2s linear;
+}
+
+.media-processing-status__detail {
+  color: var(--theme-elevation-500);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-processing-status__progress span {
+    transition: none;
+  }
+}
