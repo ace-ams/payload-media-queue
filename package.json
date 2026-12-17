@@ -1,6 +1,6 @@
 {
   "name": "@ace-ams/payload-media-queue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Generate Payload image sizes in a background queue worker instead of during the upload request",
   "license": "MIT",
   "type": "module",

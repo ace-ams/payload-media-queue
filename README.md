@@ -4,8 +4,6 @@ A [Payload CMS](https://payloadcms.com) plugin that generates image sizes in a *
 
 Generating many sizes (AVIF especially) during the upload can take more memory than a small web instance has: the container gets OOM-killed and restarts mid-upload. With this plugin the web instances only store the original; a separate worker generates the sizes one image at a time.
 
-Extracted from the `lambo-bentley` queue worker.
-
 ## How it works
 
 1. Outside the worker the plugin switches `sharp` off, so Payload stores only the original.
@@ -90,33 +88,33 @@ img.sizes?.desktop?.url || img.sizes?.tablet?.url || img.url
 
 ## Options
 
-| Option | Default | |
-|---|---|---|
-| `collections` | — | `{ media: true }` or `{ media: { ...collection options } }` |
-| `defaultFormatOptions` | — | Applied to every size without its own `formatOptions`, e.g. `{ format: 'avif', options: { effort: 2, quality: 80 } }` |
-| `getOriginal` | fetch `doc.url` | How the worker loads the original. See `s3Original` below |
-| `mode` | `'queue'` | `'inline'`: normal Payload behaviour (sizes during upload), keeps fields and endpoint. Handy locally without a worker |
-| `isWorker` | `PAYLOAD_JOBS_WORKER === 'true'` | Whether this process is the worker |
-| `queues` | `{ media: 'media-processing', maintenance: 'maintenance' }` | Queue names |
-| `retries` | 3 attempts, exponential from 10 s | Retries of the processing task |
-| `watchdog` | every 10 min, stalled after 30 min, max 3 recoveries, 50 per run | `false` to disable |
-| `cleanup` | every hour, keep 7 days | `false` to disable (then jobs are deleted on completion) |
-| `exposeImageSizes` | `true` | `GET /api/<collection>/image-sizes` |
-| `statusComponent` | `true` | Progress bar in the edit view |
-| `showJobsInAdmin` | `false` | `true` or `{ group: 'System' }` |
-| `lockRunEndpoint` | `true` | Blocks `/api/payload-jobs/run` unless you set `jobs.access.run` yourself |
-| `onTaskError` | — | `({ taskSlug, error, req }) => …`, e.g. Sentry |
-| `disabled` | `false` | |
+| Option                 | Default                                                          |                                                                                                                       |
+| ---------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `collections`          | —                                                                | `{ media: true }` or `{ media: { ...collection options } }`                                                           |
+| `defaultFormatOptions` | —                                                                | Applied to every size without its own `formatOptions`, e.g. `{ format: 'avif', options: { effort: 2, quality: 80 } }` |
+| `getOriginal`          | fetch `doc.url`                                                  | How the worker loads the original. See `s3Original` below                                                             |
+| `mode`                 | `'queue'`                                                        | `'inline'`: normal Payload behaviour (sizes during upload), keeps fields and endpoint. Handy locally without a worker |
+| `isWorker`             | `PAYLOAD_JOBS_WORKER === 'true'`                                 | Whether this process is the worker                                                                                    |
+| `queues`               | `{ media: 'media-processing', maintenance: 'maintenance' }`      | Queue names                                                                                                           |
+| `retries`              | 3 attempts, exponential from 10 s                                | Retries of the processing task                                                                                        |
+| `watchdog`             | every 10 min, stalled after 30 min, max 3 recoveries, 50 per run | `false` to disable                                                                                                    |
+| `cleanup`              | every hour, keep 7 days                                          | `false` to disable (then jobs are deleted on completion)                                                              |
+| `exposeImageSizes`     | `true`                                                           | `GET /api/<collection>/image-sizes`                                                                                   |
+| `statusComponent`      | `true`                                                           | Progress bar in the edit view                                                                                         |
+| `showJobsInAdmin`      | `false`                                                          | `true` or `{ group: 'System' }`                                                                                       |
+| `lockRunEndpoint`      | `true`                                                           | Blocks `/api/payload-jobs/run` unless you set `jobs.access.run` yourself                                              |
+| `onTaskError`          | —                                                                | `({ taskSlug, error, req }) => …`, e.g. Sentry                                                                        |
+| `disabled`             | `false`                                                          |                                                                                                                       |
 
 ### Collection options
 
-| Option | Default | |
-|---|---|---|
-| `imageSizes` | the collection's `upload.imageSizes` | An array replaces them; a function adapts them |
-| `defaultFormatOptions` | plugin-level | |
-| `mimeTypes` | avif, gif, jpeg, png, tiff, webp | Which uploads get queued |
-| `getOriginal` | plugin-level | |
-| `filename` | append `-<id>` | Name of the processed original (new URL → safe with immutable CDN caching). `false` keeps the name |
+| Option                 | Default                              |                                                                                                    |
+| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `imageSizes`           | the collection's `upload.imageSizes` | An array replaces them; a function adapts them                                                     |
+| `defaultFormatOptions` | plugin-level                         |                                                                                                    |
+| `mimeTypes`            | avif, gif, jpeg, png, tiff, webp     | Which uploads get queued                                                                           |
+| `getOriginal`          | plugin-level                         |                                                                                                    |
+| `filename`             | append `-<id>`                       | Name of the processed original (new URL → safe with immutable CDN caching). `false` keeps the name |
 
 ### Image sizes, dynamically
 
@@ -171,17 +169,17 @@ Requires `@aws-sdk/client-s3` (already installed with `@payloadcms/storage-s3`).
 
 `runJobsWorker({ config, ... })`
 
-| Option | Default | |
-|---|---|---|
-| `jobsPerTick` | `1` | One image at a time keeps memory to a single image |
-| `intervalMs` | `10000` | |
-| `queues` | `'all'` | The worker also runs the project's own tasks |
-| `runSchedules` | `true` | |
-| `sharpConcurrency` | `1` | Threads per sharp operation |
-| `shutdownMaxWaitMs` | `90000` | DigitalOcean kills 120 s after SIGTERM |
-| `startupRecoveryDelayMs` | `300000` | |
-| `releaseTasks` | `[]` | Own scheduled task slugs to release when left `processing` |
-| `onStartupRecovery` | — | Own recovery logic (e.g. resetting imports) |
+| Option                   | Default  |                                                            |
+| ------------------------ | -------- | ---------------------------------------------------------- |
+| `jobsPerTick`            | `1`      | One image at a time keeps memory to a single image         |
+| `intervalMs`             | `10000`  |                                                            |
+| `queues`                 | `'all'`  | The worker also runs the project's own tasks               |
+| `runSchedules`           | `true`   |                                                            |
+| `sharpConcurrency`       | `1`      | Threads per sharp operation                                |
+| `shutdownMaxWaitMs`      | `90000`  | DigitalOcean kills 120 s after SIGTERM                     |
+| `startupRecoveryDelayMs` | `300000` |                                                            |
+| `releaseTasks`           | `[]`     | Own scheduled task slugs to release when left `processing` |
+| `onStartupRecovery`      | —        | Own recovery logic (e.g. resetting imports)                |
 
 ## Your own tasks
 
@@ -190,7 +188,13 @@ The plugin adds its tasks to `jobs.tasks`; keep your own there. For your own sch
 ```ts
 import { releaseStalledRunsBeforeSchedule } from '@ace-ams/payload-media-queue'
 
-schedule: [{ cron: '0 3 * * *', queue: 'maintenance', hooks: { beforeSchedule: releaseStalledRunsBeforeSchedule } }]
+schedule: [
+  {
+    cron: '0 3 * * *',
+    queue: 'maintenance',
+    hooks: { beforeSchedule: releaseStalledRunsBeforeSchedule },
+  },
+]
 ```
 
 ## Existing media
